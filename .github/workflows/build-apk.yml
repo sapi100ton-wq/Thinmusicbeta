@@ -17,16 +17,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract ThinMusic ZIP if present
+      - name: Extract ThinMusic-v4.zip if present
         run: |
-          if [ -f "ThinMusic-v5.zip" ]; then
-            unzip -o ThinMusic-v5.zip
-          elif [ -f "ThinMusic-v4.zip" ]; then
+          if [ -f "ThinMusic-v4.zip" ]; then
             unzip -o ThinMusic-v4.zip
-          else
-            echo "ZIP tidak ditemukan di root repositori"
-            ls -la
-            exit 1
           fi
 
       - name: Set up JDK 17
@@ -64,15 +58,3 @@ jobs:
           name: ThinMusic v4.0.${{ github.run_number }}
           body: "File **ThinMusic.apk** siap diunduh dan diinstal."
           files: release_assets/ThinMusic.apk
-
-      - name: Setup GitHub Pages
-        uses: actions/configure-pages@v4
-
-      - name: Upload Web Download Artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: web_dist
-
-      - name: Deploy Web Download Page
-        id: deployment
-        uses: actions/deploy-pages@v4
