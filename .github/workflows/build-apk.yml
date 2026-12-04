@@ -17,8 +17,17 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract ThinMusic ZIP
-        run: unzip -o ThinMusic-v4.zip
+      - name: Extract ThinMusic ZIP if present
+        run: |
+          if [ -f "ThinMusic-v5.zip" ]; then
+            unzip -o ThinMusic-v5.zip
+          elif [ -f "ThinMusic-v4.zip" ]; then
+            unzip -o ThinMusic-v4.zip
+          else
+            echo "ZIP tidak ditemukan di root repositori"
+            ls -la
+            exit 1
+          fi
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
